@@ -1,0 +1,48 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  color: black;
+  text-decoration: none;
+}
+
+/* Layout para que el footer quede siempre al final de la página */
+.page-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-layout main {
+  flex: 1;
+}
+
+/* Contenido principal + sidebar a la derecha */
+.main-with-sidebar {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+}
+
+.main-with-sidebar .main-content {
+  flex: 1;
+  padding: 1.5rem;
+  min-width: 0;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 900px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .main-with-sidebar { flex-direction: column; }
+  aside { width: 100%; min-width: 0; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .main-with-sidebar .main-content { padding: 1rem; }
+  .page-layout nav { flex-direction: column; align-items: stretch; }
+}
